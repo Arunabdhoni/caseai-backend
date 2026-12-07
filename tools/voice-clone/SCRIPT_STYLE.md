@@ -26,8 +26,16 @@ Fill in from the pronunciation test as choices are made.
 
 ## Voice settings
 Default reference: a calm 17 s stretch of the high-quality Rubric Hunting recording (about 40 dB
-between voice and background). Expressiveness (`EXAGGERATION`) and pace (`CFG`) are set from the
-voice settings test: (pending choice).
+between voice and background).
+
+Chosen from the voice settings test: takes 4, 5 and 6, which all use the slower pace (`CFG` 0.3).
+Expressiveness changes per line with a tag at the start of the line:
+
+| Tag | Expressiveness | Use for |
+|---|---|---|
+| `[calm]` | 0.35 (take 4) | keynotes, definitions, modalities |
+| `[teach]` | 0.5 (take 5), the default | explanations, comparisons |
+| `[lively]` | 0.7 (take 6) | opening hook, "examiners love this", quiz, answer, recap |
 
 ## Audio clean-up
 `denoise.py` removes steady background hiss using a profile from the quietest moments inside speech.
