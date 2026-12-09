@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  AIR Homoeo, 30 s promo (1920x1080, 30 fps)
+
+  Look: AIR Premium. Deep navy "card table" (#0b1b3f), gold accents (#f0c060 / #d9a01e),
+  cream panels, white headlines. Inter only, sentence case, no em dashes.
+  Type: headlines Inter 800 120-170 px, support 40-48 px, gold for the one key word per line.
+  Motion: confident and calm. Expo-out entrances, short power2.in exits, a slow push on every hold,
+  drifting navy/gold glow behind everything. One gold sparkle hit on the logo, nothing louder.
+
+  Shot list (video time, transitions overlap):
+  0.0-5.0   S1 Logo sting. Gold shards fly in on arcs, logo lands with ring + sparks, light sweep,
+            tagline "Aspire · Inspire · Rebuild" tightens in. Slow push.
+  4.5-10.0  S2 (whip-left 0.5) Headline "Crack your homoeopathy PG exam." "PG" gold. Four exam pills
+            pop in one by one: AIAPGET, NTET, UPSC, State PSC.
+  9.3-15.8  S3 (push-left 0.7) Navy table with gold frame grows in. Fanned card deck with gold coin;
+            "1000+ questions" counts up; "Previous years, solved and explained."; gold pill.
+  15.1-21.6 S4 (push-left 0.7) "Practise like the real exam." left; question card right; cursor clicks
+            the right answer, it turns green with "Correct", explanation slides in.
+  20.9-25.9 S5 (push-left 0.7) "Plans for every aspirant." Three tier cards rise: APEX > ATMOS > AEROLITE.
+  25.1-30.0 S6 (zoom 0.8) End card: logo, "Start your prep today.", gold pill www.airhomoeo.com.
+-->
+<html data-width="1920" data-height="1080" data-fps="30" data-duration="30">
+<head>
+<style>
+  :root {
+    --table: #0b1b3f; --navy: #14306b; --deep: #070f26;
+    --gold: #f0c060; --gold2: #d9a01e; --gold-soft: #f6e3b4;
+    --ink: #ffffff; --muted: #b5c7ec; --muted2: #d6e0f5;
+    --cream: #fffcf4; --cream-line: #ece6d6; --cream-ink: #7a6a45;
+    --green: #16794c; --green-soft: #e5f5ec; --text: #0d1526; --text2: #475166;
+  }
+  body { background: var(--deep); color: var(--ink); font-family: Inter, sans-serif; }
+  .bg { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 40%, #11285a 0%, var(--table) 45%, var(--deep) 100%); }
+  .bg .g1, .bg .g2 { position: absolute; border-radius: 50%; filter: blur(140px); }
+  .bg .g1 { width: 900px; height: 900px; left: 900px; top: -200px; background: #1f4a9c; opacity: .45; }
+  .bg .g2 { width: 700px; height: 700px; left: 100px; top: 500px; background: var(--gold2); opacity: .14; }
+  .bg .dots { position: absolute; inset: -60px;
+        background-image: radial-gradient(rgb(240 192 96 / .10) 1.6px, transparent 1.8px); background-size: 48px 48px; }
+  .frame { position: absolute; inset: 22px; border: 1px solid rgb(217 160 30 / .28); border-radius: 26px; pointer-events: none; }
+
+  /* ---------- S1 logo sting ---------- */
+  #s1 { display: grid; place-items: center; }
+  .lockup { display: grid; justify-items: center; gap: 40px; }
+  .mark { position: relative; width: 420px; height: 620px; }
+  .mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+              filter: drop-shadow(0 0 50px rgb(240 192 96 / .35)); }
+  .sheen { position: absolute; inset: 0; overflow: hidden;
+           -webkit-mask: url(assets/air-logo-full.png) center / contain no-repeat; mask: url(assets/air-logo-full.png) center / contain no-repeat; }
+  .sheen i { position: absolute; top: -20%; bottom: -20%; left: -70%; width: 45%; rotate: 20deg;
+             background: linear-gradient(90deg, transparent, rgb(255 250 230 / .85), transparent); }
+  .ring { position: absolute; left: 50%; top: 32%; width: 460px; height: 460px; margin: -230px; border: 3px solid var(--gold); border-radius: 50%; opacity: 0; }
+  .shard { position: absolute; left: 50%; top: 32%; width: 110px; height: 10px; margin: -5px -55px; border-radius: 5px;
+           background: linear-gradient(90deg, var(--gold-soft), var(--gold2)); }
+  .tag { font-size: 56px; font-weight: 500; color: var(--gold-soft); margin: 0; letter-spacing: .5em; text-indent: .5em; }
+
+  /* ---------- S2 headline + exams ---------- */
+  #s2 { display: grid; place-items: center; }
+  .s2wrap { display: grid; justify-items: center; gap: 64px; }
+  .s2wrap h1 { margin: 0; text-align: center; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  #s2l1 { display: block; font-size: 120px; color: var(--muted2); font-weight: 700; }
+  #s2l2 { display: block; font-size: 170px; }
+  #s2l2 .pg { color: var(--gold); }
+  .exams { display: flex; gap: 28px; }
+  .pill { font-size: 44px; font-weight: 650; padding: 20px 44px; border-radius: 999px; color: var(--gold);
+          border: 2px solid rgb(240 192 96 / .7); background: rgb(11 27 63 / .6); }
+
+  /* ---------- S3 navy table ---------- */
+  #s3 { display: grid; place-items: center; }
+  .table { position: relative; width: 1500px; height: 720px; border-radius: 34px; background: var(--table);
+           box-shadow: 0 40px 120px rgb(0 0 0 / .55), 0 0 0 1px rgb(240 192 96 / .15);
+           display: grid; grid-template-columns: 600px 1fr; align-items: center; padding: 0 90px 0 60px; box-sizing: border-box; }
+  .table::before { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgb(217 160 30 / .45); border-radius: 26px; }
+  .tlabel { position: absolute; left: 64px; top: 52px; font-size: 32px; font-weight: 700; color: var(--gold); }
+  .deck { position: relative; height: 480px; }
+  .cardback { position: absolute; left: 150px; top: 40px; width: 280px; height: 400px; border-radius: 22px;
+              background: var(--navy); border: 2px solid var(--gold2); box-shadow: 0 24px 50px rgb(0 0 0 / .45);
+              display: grid; place-items: center; transform-origin: 50% 110%; }
+  .cardback::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgb(240 192 96 / .5); border-radius: 14px; }
+  .cardback img { width: 92px; opacity: .95; }
+  .coin { position: absolute; left: 290px; top: -10px; width: 140px; height: 140px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 30%, #ffe39a, var(--gold) 45%, var(--gold2));
+          color: var(--table); display: grid; place-items: center; font-size: 44px; font-weight: 800; letter-spacing: -.02em;
+          box-shadow: 0 16px 40px rgb(0 0 0 / .45), inset 0 0 0 6px rgb(255 255 255 / .25); }
+  .tcopy { display: grid; gap: 26px; justify-items: start; }
+  .tcopy h2 { margin: 0; font-size: 140px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .tcopy h2 .n { color: var(--gold); }
+  .tcopy h2 small { display: block; font-size: 96px; color: var(--ink); }
+  .tcopy p { margin: 0; font-size: 44px; color: var(--muted); font-weight: 450; }
+  .cta { margin-top: 18px; font-size: 40px; font-weight: 700; color: var(--table); background: var(--gold); padding: 22px 56px; border-radius: 999px;
+         box-shadow: 0 10px 30px rgb(240 192 96 / .3); }
+
+  /* ---------- S4 question card ---------- */
+  #s4 .left { position: absolute; left: 150px; top: 300px; width: 700px; }
+  #s4 h2 { margin: 0; font-size: 116px; font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+  #s4 h2 .k { color: var(--gold); }
+  #s4 .left p { margin: 40px 0 0; font-size: 44px; color: var(--muted); line-height: 1.3; }
+  .qcard { position: absolute; left: 960px; top: 150px; width: 820px; border-radius: 30px; background: var(--cream);
+           color: var(--text); padding: 48px 52px; box-sizing: border-box; box-shadow: 0 40px 100px rgb(0 0 0 / .5); }
+  .qhead { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 650; color: var(--cream-ink); }
+  .qhead .chip { background: var(--navy); color: var(--gold); padding: 8px 22px; border-radius: 999px; font-size: 28px; }
+  .qtext { font-size: 46px; font-weight: 700; margin: 28px 0 30px; line-height: 1.2; letter-spacing: -.01em; }
+  .opt { position: relative; display: flex; align-items: center; gap: 22px; font-size: 38px; font-weight: 550; padding: 20px 24px;
+         border: 2px solid var(--cream-line); border-radius: 18px; margin-top: 14px; background: #fff; }
+  .opt .l { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--gold); font-size: 28px; font-weight: 700; flex: none; }
+  .opt .ok { position: absolute; inset: -2px; border-radius: 18px; border: 3px solid var(--green); background: var(--green-soft); opacity: 0; }
+  .opt .txt, .opt .l { position: relative; }
+  .opt .tagc { position: relative; margin-left: auto; font-size: 28px; font-weight: 700; color: #fff; background: var(--green); padding: 8px 20px; border-radius: 999px; }
+  .expl { margin-top: 26px; font-size: 34px; color: var(--text2); border-left: 6px solid var(--gold2); padding: 6px 0 6px 22px; }
+  .expl b { color: var(--text); }
+  #cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; z-index: 5; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .4)); }
+  .click { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 4px solid var(--gold2); opacity: 0; }
+
+  /* ---------- S5 tiers ---------- */
+  #s5 h2 { position: absolute; left: 0; right: 0; top: 120px; text-align: center; margin: 0; font-size: 110px; font-weight: 800; letter-spacing: -.04em; }
+  #s5 h2 .k { color: var(--gold); }
+  .tiers { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; align-items: flex-end; gap: 56px; }
+  .tier { width: 440px; border-radius: 30px; display: grid; justify-items: center; align-content: start; gap: 24px; padding-top: 52px; box-sizing: border-box;
+          background: var(--navy); border: 2px solid rgb(240 192 96 / .55); transform-origin: 50% 100%; position: relative; }
+  .tier::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgb(240 192 96 / .3); border-radius: 22px; }
+  .tier .medal { width: 130px; height: 130px; border-radius: 50%; background: var(--table); border: 6px solid var(--gold); display: grid; place-items: center;
+                 color: var(--gold); font-size: 60px; font-weight: 800; }
+  .tier .nm { font-size: 64px; font-weight: 800; letter-spacing: .06em; }
+  .tier .sub { font-size: 36px; color: var(--muted); }
+  #apex { height: 560px; background: linear-gradient(180deg, #1d3f86, var(--navy)); border-color: var(--gold); box-shadow: 0 0 80px rgb(240 192 96 / .22); }
+  #apex .nm { color: var(--gold); }
+  #atmos { height: 470px; } #aero { height: 400px; }
+  #aero .medal, #atmos .medal { border-width: 4px; }
+
+  /* ---------- S6 end card ---------- */
+  #s6 { display: grid; place-items: center; }
+  .endwrap { display: grid; justify-items: center; gap: 34px; }
+  .endwrap img { height: 420px; filter: drop-shadow(0 0 50px rgb(240 192 96 / .3)); }
+  .endwrap h2 { margin: 0; font-size: 96px; font-weight: 800; letter-spacing: -.035em; }
+  .endwrap h2 .k { color: var(--gold); }
+  .url { font-size: 48px; font-weight: 700; color: var(--table); background: var(--gold); padding: 22px 64px; border-radius: 999px; box-shadow: 0 12px 40px rgb(240 192 96 / .35); }
+</style>
+</head>
+<body>
+<div class="bg"><div class="g1"></div><div class="g2"></div><div class="dots"></div></div>
+
+<main data-sequence>
+  <!-- S1 -->
+  <section class="scene" id="s1" data-duration="5">
+    <div class="lockup" data-camera="push 1.05">
+      <div class="mark" id="mark">
+        <div class="ring"></div>
+        <i class="shard"></i><i class="shard"></i><i class="shard"></i><i class="shard"></i><i class="shard"></i><i class="shard"></i><i class="shard"></i><i class="shard"></i>
+        <img id="logo" src="assets/air-logo-full.png" alt="AIR Homoeo">
+        <div class="sheen"><i></i></div>
+      </div>
+      <p class="tag" id="tag">Aspire · Inspire · Rebuild</p>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="scene" id="s2" data-duration="5.5" data-transition="whip-left 0.5">
+    <div class="s2wrap" data-camera="push 1.04">
+      <h1><span id="s2l1" data-split="words">Crack your</span><span id="s2l2" data-split="words">homoeopathy <span class="pg">PG</span> exam.</span></h1>
+      <div class="exams">
+        <div class="pill">AIAPGET</div><div class="pill">NTET</div><div class="pill">UPSC</div><div class="pill">State PSC</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="scene" id="s3" data-duration="6.5" data-transition="push-left 0.7">
+    <div class="table" id="table">
+      <div class="tlabel">Question bank</div>
+      <div class="deck">
+        <div class="cardback" id="cb1"><img src="assets/air-logo-mark.png" alt=""></div>
+        <div class="cardback" id="cb2"><img src="assets/air-logo-mark.png" alt=""></div>
+        <div class="cardback" id="cb3"><img src="assets/air-logo-mark.png" alt=""></div>
+        <div class="coin" id="coin">PYQ</div>
+      </div>
+      <div class="tcopy">
+        <h2><span class="n"><span id="count">0</span>+</span><small>questions</small></h2>
+        <p id="s3p">Previous years, solved and explained.</p>
+        <div class="cta" id="cta">Start practising</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 -->
+  <section class="scene" id="s4" data-duration="6.5" data-transition="push-left 0.7">
+    <div class="left">
+      <h2 id="s4h" data-split="words">Practise like the <span class="k">real exam.</span></h2>
+      <p id="s4p">Instant answers. Clear explanations.</p>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qhead"><span>Organon of Medicine</span><span class="chip">3 / 10</span></div>
+      <div class="qtext">Who wrote the Organon of Medicine?</div>
+      <div class="opt" id="optA"><div class="ok" id="okA"></div><span class="l">A</span><span class="txt">Samuel Hahnemann</span><span class="tagc" id="tagA">Correct</span></div>
+      <div class="opt"><span class="l">B</span><span class="txt">James Tyler Kent</span></div>
+      <div class="opt"><span class="l">C</span><span class="txt">William Boericke</span></div>
+      <div class="opt"><span class="l">D</span><span class="txt">Constantine Hering</span></div>
+      <div class="expl" id="expl"><b>Hahnemann</b> first published it in 1810.</div>
+    </div>
+    <div class="click" id="click"></div>
+    <svg id="cursor" viewBox="0 0 32 32"><path d="M6 3 L6 26 L12 20 L16 29 L20 27 L16 18 L24 18 Z" fill="#fff" stroke="#0b1b3f" stroke-width="2" stroke-linejoin="round"/></svg>
+  </section>
+
+  <!-- S5 -->
+  <section class="scene" id="s5" data-duration="5" data-transition="push-left 0.7">
+    <h2 id="s5h" data-split="words">Plans for <span class="k">every aspirant.</span></h2>
+    <div class="tiers">
+      <div class="tier" id="apex"><div class="medal">1</div><div class="nm">APEX</div><div class="sub">Everything, unlocked</div></div>
+      <div class="tier" id="atmos"><div class="medal">2</div><div class="nm">ATMOS</div><div class="sub">Core prep</div></div>
+      <div class="tier" id="aero"><div class="medal">3</div><div class="nm">AEROLITE</div><div class="sub">Get started</div></div>
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section class="scene" id="s6" data-duration="4.9" data-transition="zoom 0.8">
+    <div class="endwrap" data-camera="push 1.04">
+      <img id="endlogo" src="assets/air-logo-full.png" alt="AIR Homoeo">
+      <h2 id="s6h" data-split="words">Start your prep <span class="k">today.</span></h2>
+      <div class="url" id="url">www.airhomoeo.com</div>
+    </div>
+  </section>
+</main>
+<div class="frame"></div>
+
+<script>
+// Ambient background: slow drift for the whole video
+gm.timeline()
+  .to('.bg .g1', { x: -420, y: 160, duration: 30, ease: 'sine.inOut' }, 0)
+  .to('.bg .g2', { x: 520, y: -220, duration: 30, ease: 'sine.inOut' }, 0)
+  .to('.bg .dots', { x: -48, y: -24, duration: 30, ease: 'linear' }, 0);
+
+// ---------- S1 logo sting ----------
+const t1 = gm.timeline('#s1');
+document.querySelectorAll('#s1 .shard').forEach((s, i) => {
+  const a = i * 45 * Math.PI / 180, r = 250;
+  t1.fromTo(s, { x: Math.cos(a + 0.7) * 900, y: Math.sin(a + 0.7) * 600, rotate: i * 45 + 160, scaleX: 2, opacity: 0.6 },
+               { x: Math.cos(a) * r, y: Math.sin(a) * r, rotate: i * 45, scaleX: 1, opacity: 1, duration: 0.9, ease: 'power3.out', arc: 0.3 }, i * 0.035)
+    .to(s, { x: Math.cos(a) * 700, y: Math.sin(a) * 700, scaleX: 0.15, opacity: 0, duration: 0.55, ease: 'expo.out' }, 1.0);
+});
+t1.fromTo('#logo', { scale: 0.55, opacity: 0, filter: 'blur(16px) brightness(2)' },
+                   { scale: 1, opacity: 1, filter: 'blur(0px) brightness(1)', duration: 0.8, ease: 'back.out(1.6)' }, 0.98)
+  .fromTo('#s1 .ring', { scale: 0.5, opacity: 0.8 }, { scale: 2.4, opacity: 0, duration: 0.9, ease: 'out-cubic' }, 1.0)
+  .fromTo('#s1 .sheen i', { x: 0 }, { x: 760, duration: 0.8, ease: 'in-out-sine' }, 1.5)
+  .fromTo('#s1 .sheen i', { x: 0 }, { x: 760, duration: 1.1, ease: 'in-out-sine' }, 3.4)
+  .from('#tag', { y: 30, opacity: 0, filter: 'blur(8px)', duration: 0.7, ease: 'expo.out' }, 2.0)
+  .fromTo('#tag', { letterSpacing: '0.5em', textIndent: '0.5em' }, { letterSpacing: '0.16em', textIndent: '0.16em', duration: 1.8, ease: 'expo.out' }, 2.0);
+gm.burst('#s1', { at: 1.0, kind: 'sparks', from: '#logo', behind: '#mark', count: 60, colors: ['#f0c060', '#f6e3b4', '#ffffff'] });
+
+// ---------- S2 headline + exams ----------
+gm.timeline('#s2')
+  .from('#s2l1 .gm-word', { yPercent: 80, opacity: 0, filter: 'blur(10px)', stagger: 0.08, duration: 0.6, ease: 'expo.out' }, 0.4)
+  .from('#s2l2 .gm-word', { yPercent: 70, opacity: 0, filter: 'blur(12px)', stagger: 0.1, duration: 0.7, ease: 'expo.out' }, 0.7)
+  .fromTo('#s2l2 .pg', { scale: 1 }, { keyframes: [{ scale: 1.18, duration: 0.18, ease: 'power2.out' }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }] }, 1.6)
+  .from('#s2 .pill', { y: 60, scale: 0.6, opacity: 0, stagger: 0.16, duration: 0.6, ease: 'back.out(1.8)' }, 1.9)
+  .to('#s2 .pill', { keyframes: [{ backgroundColor: 'rgb(240 192 96 / .22)', duration: 0.25 }, { backgroundColor: 'rgb(11 27 63 / .6)', duration: 0.5 }], stagger: 0.16 }, 2.6)
+  .to('#s2 .s2wrap', { x: -200, opacity: 0.4, duration: 0.7, ease: 'power2.in' }, 4.8);
+
+// ---------- S3 table ----------
+const t3 = gm.timeline('#s3')
+  .from('#table', { scale: 0.88, opacity: 0, y: 60, duration: 0.9, ease: 'expo.out' }, 0.2)
+  .from('.tlabel', { x: -30, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.7)
+  .from(['#cb1', '#cb2', '#cb3'], { y: 220, rotate: 0, opacity: 0, stagger: 0.09, duration: 0.7, ease: 'expo.out' }, 0.6)
+  .fromTo('#cb1', { rotate: 0 }, { rotate: -16, x: -70, duration: 0.8, ease: 'back.out(1.4)' }, 1.15)
+  .fromTo('#cb3', { rotate: 0 }, { rotate: 16, x: 70, duration: 0.8, ease: 'back.out(1.4)' }, 1.15)
+  .from('#coin', { scale: 0, rotate: -90, duration: 0.7, ease: 'back.out(2)' }, 1.6)
+  .from('.tcopy h2', { x: 60, opacity: 0, filter: 'blur(10px)', duration: 0.7, ease: 'expo.out' }, 0.9)
+  .to('#count', { textContent: 1000, duration: 1.6, ease: 'expo.out', snap: 1 }, 1.0)
+  .from('#s3p', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out' }, 2.3)
+  .from('#cta', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 2.9)
+  .to('#cta', { keyframes: [{ scale: 1.06, duration: 0.5, ease: 'sine.inOut' }, { scale: 1, duration: 0.5, ease: 'sine.inOut' }] }, 3.8)
+  .to('#coin', { y: -14, duration: 2.5, ease: 'sine.inOut' }, 2.4)
+  .to('#table', { scale: 1.05, duration: 4.5, ease: 'sine.inOut' }, 1.5)
+  .to('#cb3', { rotate: 22, x: 90, y: -10, duration: 1.4, ease: 'sine.inOut' }, 2.6)
+  .to('#cb3', { rotate: 16, x: 70, y: 0, duration: 1.4, ease: 'sine.inOut' }, 4.0)
+  .to('#coin', { rotate: 14, duration: 2.8, ease: 'sine.inOut' }, 2.8);
+
+// ---------- S4 question card ----------
+const cur = document.getElementById('cursor');
+gm.timeline('#s4')
+  .from('#s4h .gm-word', { yPercent: 70, opacity: 0, filter: 'blur(10px)', stagger: 0.07, duration: 0.6, ease: 'expo.out' }, 0.5)
+  .from('#s4p', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out' }, 1.3)
+  .from('#qcard', { y: 120, rotate: 3, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.6)
+  .from('#qcard .opt', { x: 40, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'expo.out' }, 1.1)
+  .set('#tagA', { opacity: 0, scale: 0.6 }, 0)
+  .set('#expl', { opacity: 0, y: 20 }, 0)
+  .fromTo('#cursor', { x: 1950, y: 1000, opacity: 1 }, { x: 1260, y: 520, duration: 1.1, ease: 'power2.inOut', arc: 0.2 }, 1.9)
+  .to('#cursor', { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18, ease: 'back.out(3)' }] }, 3.05)
+  .fromTo('#click', { x: 1268, y: 528, scale: 0.3, opacity: 0.9 }, { x: 1268, y: 528, scale: 1.4, opacity: 0, duration: 0.6, ease: 'out-cubic' }, 3.1)
+  .to('#okA', { opacity: 1, duration: 0.25, ease: 'power2.out' }, 3.12)
+  .to('#tagA', { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, 3.25)
+  .to('#optA', { keyframes: [{ scale: 1.03, duration: 0.15 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }] }, 3.12)
+  .to('#cursor', { x: 1700, y: 1150, duration: 0.7, ease: 'power2.in' }, 3.7)
+  .to('#expl', { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 3.7)
+  .to('#qcard', { y: -16, duration: 3, ease: 'sine.inOut' }, 3.4);
+
+// ---------- S5 tiers ----------
+gm.timeline('#s5')
+  .from('#s5h .gm-word', { yPercent: 70, opacity: 0, filter: 'blur(10px)', stagger: 0.07, duration: 0.6, ease: 'expo.out' }, 0.5)
+  .from(['#apex', '#atmos', '#aero'], { scaleY: 0.2, y: 200, opacity: 0, stagger: 0.14, duration: 0.8, ease: 'expo.out' }, 0.9)
+  .from('.tier .medal', { scale: 0, rotate: -120, stagger: 0.14, duration: 0.6, ease: 'back.out(2)' }, 1.4)
+  .from('.tier .nm, .tier .sub', { y: 20, opacity: 0, stagger: 0.07, duration: 0.5, ease: 'expo.out' }, 1.6)
+  .to('#apex', { keyframes: [{ y: -18, duration: 0.3, ease: 'power2.out' }, { y: 0, duration: 0.5, ease: 'back.out(2)' }] }, 2.6)
+  .to('#apex', { boxShadow: '0 0 140px rgb(240 192 96 / .45)', duration: 1.2, ease: 'sine.inOut' }, 2.6);
+gm.burst('#s5', { at: 2.65, kind: 'sparks', from: '#apex .medal', behind: '#apex', count: 40, colors: ['#f0c060', '#f6e3b4'] });
+
+// ---------- S6 end card ----------
+gm.timeline('#s6')
+  .fromTo('#endlogo', { scale: 0.7, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out' }, 0.5)
+  .from('#s6h .gm-word', { yPercent: 70, opacity: 0, filter: 'blur(10px)', stagger: 0.08, duration: 0.6, ease: 'expo.out' }, 1.2)
+  .from('#url', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 1.9)
+  .to('#url', { keyframes: [{ scale: 1.05, duration: 0.6, ease: 'sine.inOut' }, { scale: 1, duration: 0.6, ease: 'sine.inOut' }] }, 3.0);
+</script>
+</body>
+</html>
